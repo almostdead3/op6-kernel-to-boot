@@ -72,6 +72,7 @@ jobs:
           python3 mkbootimg/unpack_bootimg.py --boot_img boot_stock.img --out unpacked --format=mkbootimg > mkbootimg_args.txt
           sed -i "s#--kernel [^ ]*#--kernel $KERNEL_IMAGE#" mkbootimg_args.txt
           eval python3 mkbootimg/mkbootimg.py $(cat mkbootimg_args.txt) -o boot.img
+          python3 patch-header.py boot.img 2026-12
 
       - name: Upload boot.img.zip to GitHub release
         env:
